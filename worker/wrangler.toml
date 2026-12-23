@@ -4,7 +4,7 @@ compatibility_date = "2026-11-01"
 
 [vars]
 # Comma-separated site origins allowed to call this worker.
-ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"
+ALLOWED_ORIGINS = "https://autocode00.github.io,http://localhost:5173,http://localhost:4173"
 MODEL = "claude-opus-5-6"
 
 # 12 AI calls a minute per visitor.
