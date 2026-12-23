@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Deploy KudosJar</title>
+<style>body{font:18px/1.5 system-ui;max-width:640px;margin:60px auto;padding:0 20px}button{font:inherit;padding:10px 18px;margin:0 8px 8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;padding:14px}</style>
+<h1>Deploy KudosJar</h1><p>Local tool, not part of the built site. MetaMask signs the deployment, so no private key is needed here. The deploying wallet becomes the curator.</p>
+<button data-net="968">Deploy to testnet (968)</button><button data-net="677">Deploy to mainnet (677)</button><pre id="log">Ready.</pre>
+<script type="module">
+import { BrowserProvider, ContractFactory, toQuantity } from 'ethers';
+import artifact from '../build/KudosJar.json';
+const NETS = {
+  968: { chainName: 'BOT Chain Testnet', rpcUrls: ['https://rpc.bohr.life'], blockExplorerUrls: ['https://scan.bohr.life'], nativeCurrency: { name: 'tBOT', symbol: 'tBOT', decimals: 18 } },
+  677: { chainName: 'BOT Chain', rpcUrls: ['https://rpc.botchain.ai'], blockExplorerUrls: ['https://scan.botchain.ai'], nativeCurrency: { name: 'BOT', symbol: 'BOT', decimals: 18 } },
+};
+const log = (t) => { document.querySelector('#log').textContent = t; };
+document.querySelectorAll('button').forEach((b) => { b.onclick = async () => {
+  const id = Number(b.dataset.net), net = NETS[id], chainId = toQuantity(id);
+  try {
+    await window.ethereum.request({ method: 'eth_requestAccounts' });
+    try { await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] }); }
+    catch (e) { if (e.code !== 4902) throw e; await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [{ chainId, ...net }] }); }
+    const signer = await new BrowserProvider(window.ethereum, id).getSigner();
+    log('Confirm in MetaMask…');
+    const c = await new ContractFactory(artifact.abi, artifact.bytecode, signer).deploy();
+    log(`Sent: ${net.blockExplorerUrls[0]}/tx/${c.deploymentTransaction().hash}`);
+    await c.waitForDeployment();
+    const a = await c.getAddress();
+    log(`KudosJar is live at\n${a}\n${net.blockExplorerUrls[0]}/address/${a}\n\nPaste it into web/src/config.js as CONTRACT_ADDRESS.`);
+  } catch (e) { log(e.shortMessage || e.message); }
+}; });
+</script></html>
