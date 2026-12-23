@@ -1,0 +1,16 @@
+name = "kudos-jar"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Comma-separated site origins allowed to call this worker.
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"
+MODEL = "claude-opus-5-6"
+
+# 12 AI calls a minute per visitor.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "6771"
+simple = { limit = 12, period = 60 }
+
+# Secret, set once with: npx wrangler secret put ANTHROPIC_API_KEY

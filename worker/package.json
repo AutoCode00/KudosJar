@@ -1,0 +1,8 @@
+{
+  "name": "@kudos-jar/worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "check": "wrangler deploy --dry-run --outdir dist" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
