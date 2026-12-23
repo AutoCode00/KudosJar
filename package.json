@@ -1,0 +1,16 @@
+{
+  "name": "kudos-jar",
+  "private": true,
+  "type": "module",
+  "workspaces": ["web", "worker"],
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "npm run compile && node --test test/*.test.mjs",
+    "chain": "node scripts/local-chain.mjs",
+    "deploy:testnet": "npm run compile && node scripts/deploy.mjs testnet",
+    "deploy:mainnet": "npm run compile && node scripts/deploy.mjs mainnet",
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web"
+  },
+  "devDependencies": { "ethers": "^6.18.0", "ganache": "^7.9.2", "solc": "0.8.28" }
+}
